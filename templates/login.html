@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b14">
+<title>NARUTO GLORY — Access Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<style>
+:root{--bg:#080b14;--panel:#101725;--panel2:#0c1220;--line:rgba(151,177,220,.15);--text:#f3f7ff;--muted:#8795ad;--cyan:#62e8ff;--blue:#438dff;--purple:#9a70ff;--green:#55e6ad}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;font-family:'DM Sans',sans-serif;color:var(--text);background:var(--bg)}
+body{min-height:100vh;display:grid;place-items:center;padding:34px 20px;position:relative;overflow-x:hidden;background:radial-gradient(ellipse at 12% 8%,rgba(67,141,255,.17),transparent 34%),radial-gradient(ellipse at 90% 90%,rgba(154,112,255,.15),transparent 36%),#080b14}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.23;background-image:linear-gradient(rgba(133,165,210,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(133,165,210,.055) 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(to bottom,black,transparent 95%)}
+.ambient{position:fixed;width:440px;height:440px;border-radius:50%;filter:blur(100px);opacity:.17;pointer-events:none;z-index:0;background:#347dff;top:-250px;left:-150px;animation:float 12s ease-in-out infinite alternate}
+.ambient.two{background:#8956ff;top:auto;left:auto;right:-180px;bottom:-280px;animation-delay:-5s}
+@keyframes float{to{transform:translate(100px,90px) scale(1.2)}}
+.shell{width:min(100%,1040px);min-height:620px;display:grid;grid-template-columns:1.02fr .98fr;position:relative;z-index:1;border:1px solid rgba(151,177,220,.18);border-radius:28px;overflow:hidden;background:rgba(13,19,32,.88);box-shadow:0 35px 100px rgba(0,0,0,.55),0 0 80px rgba(67,141,255,.08);backdrop-filter:blur(22px);animation:appear .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes appear{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+.visual{padding:48px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(30,55,91,.76),rgba(15,24,43,.93) 58%,rgba(23,20,48,.95));border-right:1px solid var(--line)}
+.visual:before{content:"";position:absolute;width:420px;height:420px;border:1px solid rgba(98,232,255,.15);border-radius:50%;right:-170px;top:110px;box-shadow:0 0 0 35px rgba(98,232,255,.025),0 0 0 75px rgba(98,232,255,.018)}
+.visual:after{content:"";position:absolute;width:260px;height:260px;border:1px solid rgba(154,112,255,.22);border-radius:50%;right:-90px;top:190px;box-shadow:0 0 55px rgba(98,232,255,.1) inset}
+.visual-top,.hero-copy,.visual-bottom{position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:13px}
+.logo{width:49px;height:49px;border-radius:15px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(145deg,rgba(98,232,255,.18),rgba(154,112,255,.2));border:1px solid rgba(133,222,255,.4);box-shadow:0 8px 28px rgba(67,141,255,.2)}
+.logo img{width:100%;height:100%;object-fit:cover}
+.logo-fallback{font-family:Orbitron,sans-serif;font-size:17px;font-weight:900;color:var(--cyan)}
+.brand-name{font-family:Orbitron,sans-serif;font-size:16px;font-weight:900;letter-spacing:2px}
+.brand-caption{margin-top:4px;color:#91a8c8;font-size:9px;letter-spacing:2.5px;text-transform:uppercase;font-weight:700}
+.hero-copy{margin-top:70px;max-width:430px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 12px;border:1px solid rgba(98,232,255,.22);border-radius:30px;background:rgba(98,232,255,.07);color:#a7efff;font-size:10px;letter-spacing:1.8px;font-weight:800;text-transform:uppercase}
+.eyebrow i{font-size:9px;color:var(--green);filter:drop-shadow(0 0 6px var(--green))}
+h1{font-family:Orbitron,sans-serif;font-size:clamp(31px,4.1vw,49px);line-height:1.18;letter-spacing:-1.5px;margin:25px 0 18px;font-weight:900}
+h1 span{background:linear-gradient(90deg,#fff 5%,#8deaff 48%,#a98aff 100%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero-desc{max-width:360px;color:#9baac1;font-size:14px;line-height:1.8}
+.feature-list{display:grid;gap:15px;margin-top:34px}
+.feature{display:flex;align-items:center;gap:13px;color:#c6d2e5;font-size:12px;font-weight:600}
+.feature-icon{width:31px;height:31px;display:grid;place-items:center;border-radius:10px;color:var(--cyan);background:rgba(98,232,255,.08);border:1px solid rgba(98,232,255,.13)}
+.visual-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#72839d;font-size:10px;letter-spacing:1.2px;text-transform:uppercase;font-weight:700}
+.secure-note{display:flex;align-items:center;gap:8px}.secure-note i{color:var(--green)}
+.form-side{padding:48px clamp(27px,5vw,58px);display:flex;flex-direction:column;justify-content:center;background:linear-gradient(160deg,rgba(16,23,37,.97),rgba(10,15,27,.98))}
+.form-heading{margin-bottom:28px}.form-heading .mini{color:var(--cyan);font-size:10px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase}.form-heading h2{font-size:28px;letter-spacing:-.8px;margin-top:10px;font-weight:800}.form-heading p{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.6}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;border-radius:13px;background:#090f1b;border:1px solid var(--line);margin-bottom:24px}
+.tab{border:0;border-radius:9px;min-height:43px;background:transparent;color:#8090aa;font:800 11px 'DM Sans',sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:.25s}
+.tab:hover{color:#fff;background:rgba(255,255,255,.04)}
+.tab.active{color:#07111b;background:linear-gradient(110deg,#83efff,#65baff 55%,#9b83ff);box-shadow:0 6px 20px rgba(67,141,255,.22)}
+.field{margin-bottom:15px}.field label{display:block;margin:0 0 8px 2px;color:#aebbd0;font-size:11px;font-weight:700;letter-spacing:.4px}
+.input-wrap{position:relative}.input-wrap>i{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:13px;color:#7486a2;pointer-events:none;transition:.2s}
+.field input{width:100%;height:51px;padding:0 48px 0 44px;border-radius:11px;border:1px solid rgba(151,177,220,.16);outline:none;background:#090f1b;color:#f4f8ff;font:500 13px 'DM Sans',sans-serif;transition:.25s;box-shadow:inset 0 2px 8px rgba(0,0,0,.16)}
+.field input::placeholder{color:#596981}.field input:hover{border-color:rgba(98,232,255,.3)}.field input:focus{border-color:rgba(98,232,255,.75);box-shadow:0 0 0 3px rgba(98,232,255,.09),0 0 22px rgba(67,141,255,.09)}.field:focus-within .input-wrap>i{color:var(--cyan)}
+.password-toggle{position:absolute;right:13px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#7586a1;cursor:pointer;padding:7px}.password-toggle:hover{color:var(--cyan)}
+#confirm-field{display:none}
+#submit-btn{width:100%;height:53px;margin-top:8px;border:0;border-radius:11px;background:linear-gradient(105deg,#70eaff,#579fff 58%,#9b7aff);color:#07111b;font:900 11px 'DM Sans',sans-serif;letter-spacing:1.8px;text-transform:uppercase;cursor:pointer;box-shadow:0 12px 28px rgba(67,141,255,.2);transition:transform .2s,filter .2s,box-shadow .2s}
+#submit-btn:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 16px 34px rgba(67,141,255,.3)}#submit-btn:active{transform:translateY(0)}#submit-btn i{margin-right:9px}
+.err{min-height:18px;text-align:center;margin:11px 0 0;color:#ff8299;font-size:11px;font-weight:700}
+.form-footer{margin-top:27px;padding-top:20px;border-top:1px solid var(--line);text-align:center}.system-label{color:#71819a;font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.developer{display:inline-flex;align-items:center;justify-content:center;gap:9px;margin-top:17px;padding:11px 18px;border:1px solid rgba(98,232,255,.23);border-radius:30px;background:rgba(98,232,255,.055);color:#b8eefa;text-decoration:none;font-size:11px;font-weight:800;letter-spacing:.5px;transition:.25s}
+.developer i{font-size:14px;color:#64caff}.developer:hover{background:rgba(98,232,255,.13);border-color:rgba(98,232,255,.55);transform:translateY(-2px);box-shadow:0 8px 24px rgba(67,141,255,.12)}
+@media(max-width:760px){body{padding:18px 13px}.shell{width:min(100%,480px);min-height:0;grid-template-columns:1fr;border-radius:22px}.visual{min-height:245px;padding:25px 26px 22px;border-right:0;border-bottom:1px solid var(--line)}.hero-copy{margin-top:32px}.hero-copy h1{font-size:30px;margin:14px 0 9px}.hero-desc{font-size:12px;max-width:330px}.feature-list{display:none}.visual-bottom{margin-top:27px;font-size:9px}.visual:before{right:-200px;top:-100px}.visual:after{right:-140px;top:-40px}.form-side{padding:30px 26px 28px}.form-heading{margin-bottom:22px}.form-heading h2{font-size:25px}}
+@media(max-width:380px){.visual{padding:22px 20px}.form-side{padding:26px 20px}.brand-name{font-size:14px}.hero-copy h1{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="ambient"></div><div class="ambient two"></div>
+<main class="shell">
+  <section class="visual">
+    <div class="visual-top">
+      <div class="brand">
+        <div class="logo"><img src="../assets/guild-emblem.png" alt="" onerror="this.style.display='none';this.parentElement.innerHTML='<span class=&quot;logo-fallback&quot;>N</span>'"></div>
+        <div><div class="brand-name">NARUTO GLORY</div><div class="brand-caption">Bot Control Panel</div></div>
+      </div>
+    </div>
+    <div class="hero-copy">
+      <div class="eyebrow"><i class="fa-solid fa-circle"></i> Secure access portal</div>
+      <h1>ENTER THE<br><span>GLORY SYSTEM.</span></h1>
+      <p class="hero-desc">Your control center starts here. Sign in to access your dashboard or create an account to get started.</p>
+      <div class="feature-list">
+        <div class="feature"><span class="feature-icon"><i class="fa-solid fa-shield-halved"></i></span>Protected account access</div>
+        <div class="feature"><span class="feature-icon"><i class="fa-solid fa-bolt"></i></span>Fast and simple dashboard access</div>
+        <div class="feature"><span class="feature-icon"><i class="fa-solid fa-layer-group"></i></span>One place for your control tools</div>
+      </div>
+    </div>
+    <div class="visual-bottom"><span> NARUTO BR RANK GLORY</span><span class="secure-note"><i class="fa-solid fa-lock"></i> Secure portal</span></div>
+  </section>
+
+  <section class="form-side">
+    <div class="form-heading"><div class="mini">Welcome to Naruto Glory</div><h2 id="form-title">Sign in to continue</h2><p id="form-subtitle">Enter your account details to access your control panel.</p></div>
+    <div class="tabs">
+      <button class="tab active" type="button" onclick="switchTab('login',this)">Sign In</button>
+      <button class="tab" type="button" onclick="switchTab('register',this)">Create Account</button>
+    </div>
+    <form onsubmit="submitForm(event)" autocomplete="on">
+      <div class="field"><label for="username">USERNAME</label><div class="input-wrap"><i class="fa-solid fa-user"></i><input id="username" type="text" placeholder="Enter your username" autocomplete="username" required></div></div>
+      <div class="field"><label for="password">PASSWORD</label><div class="input-wrap"><i class="fa-solid fa-lock"></i><input id="password" type="password" placeholder="Enter your password" autocomplete="current-password" required><button class="password-toggle" type="button" aria-label="Show password" onclick="togglePassword('password',this)"><i class="fa-regular fa-eye"></i></button></div></div>
+      <div class="field" id="confirm-field"><label for="confirm">CONFIRM PASSWORD</label><div class="input-wrap"><i class="fa-solid fa-lock"></i><input id="confirm" type="password" placeholder="Re-enter your password" autocomplete="new-password"><button class="password-toggle" type="button" aria-label="Show password" onclick="togglePassword('confirm',this)"><i class="fa-regular fa-eye"></i></button></div></div>
+      <div id="err" class="err" role="alert" aria-live="polite"></div>
+      <button type="submit" id="submit-btn"><i class="fa-solid fa-right-to-bracket"></i> Sign In</button>
+    </form>
+    <div class="form-footer">
+      <div class="system-label">NARUTO BR RANK GLORY SYSTEM</div>
+      <a class="developer" href="https://t.me/Naruto_Uzumaki2675" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-telegram"></i> Developer · @Naruto_Uzumaki2675</a>
+    </div>
+  </section>
+</main>
+<script>
+let mode = "login";
+function switchTab(m, btn){
+  mode = m;
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById("submit-btn").innerHTML = m === "login"
+    ? '<i class="fa-solid fa-right-to-bracket"></i> Sign In'
+    : '<i class="fa-solid fa-user-plus"></i> Create Account';
+  document.getElementById("confirm-field").style.display = m === "register" ? "block" : "none";
+  document.getElementById("form-title").innerText = m === "login" ? "Sign in to continue" : "Create your account";
+  document.getElementById("form-subtitle").innerText = m === "login" ? "Enter your account details to access your control panel." : "Set up your account and join the Glory system.";
+  document.getElementById("password").autocomplete = m === "login" ? "current-password" : "new-password";
+  document.getElementById("err").innerText = "";
+  document.getElementById("confirm").value = "";
+}
+function togglePassword(id,button){
+  const input=document.getElementById(id);
+  const showing=input.type==="text";
+  input.type=showing?"password":"text";
+  button.innerHTML=showing?'<i class="fa-regular fa-eye"></i>':'<i class="fa-regular fa-eye-slash"></i>';
+  button.setAttribute("aria-label",showing?"Show password":"Hide password");
+}
+async function submitForm(e){
+  e.preventDefault();
+  const username = document.getElementById("username").value.trim();
+  const password = document.getElementById("password").value;
+  const err = document.getElementById("err");
+  const submit=document.getElementById("submit-btn");
+  err.innerText = "";
+  if(mode === "register"){
+    const confirm = document.getElementById("confirm").value;
+    if(password !== confirm){err.innerText = "❌ Password doesn't match!";return;}
+  }
+  submit.disabled=true;
+  submit.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Please wait';
+  try{
+    const r = await fetch("/api/auth/" + mode, {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({username, password})
+    });
+    const d = await r.json();
+    if(d.ok){
+      if(mode === "register"){
+        const r2 = await fetch("/api/auth/login", {
+          method:"POST", headers:{"Content-Type":"application/json"},
+          body: JSON.stringify({username, password})
+        });
+        const d2 = await r2.json();
+        if(d2.ok){ location.href = "/dashboard"; return; }
+      } else {location.href = "/dashboard";return;}
+    }
+    err.innerText = d.error || "Failed";
+  }catch(ex){err.innerText = "Network error";}
+  finally{
+    submit.disabled=false;
+    submit.innerHTML = mode === "login" ? '<i class="fa-solid fa-right-to-bracket"></i> Sign In' : '<i class="fa-solid fa-user-plus"></i> Create Account';
+  }
+}
+</script>
+</body>
+</html>
